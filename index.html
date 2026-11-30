@@ -1,0 +1,1594 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latihan PKWU – Tanaman Herbal Nonpangan</title>
+  <style>
+    :root {
+      --bg-dark: #06110d;
+      --bg-gradient: radial-gradient(circle at 15% 20%, #0d2b20 0%, #06110d 45%, #040b08 100%);
+      --card-bg: rgba(16, 36, 28, 0.72);
+      --card-border: rgba(52, 211, 153, 0.22);
+      --emerald-primary: #10b981;
+      --emerald-light: #34d399;
+      --emerald-dark: #059669;
+      --herbal-soft: #a7f3d0;
+      --text-main: #ecfdf5;
+      --text-muted: #94a3b8;
+      --danger: #f43f5e;
+      --danger-bg: rgba(244, 63, 94, 0.14);
+      --success: #10b981;
+      --success-bg: rgba(16, 185, 129, 0.16);
+      --warning: #f59e0b;
+      --shadow-glow: 0 12px 35px -10px rgba(16, 185, 129, 0.28);
+      --radius-lg: 20px;
+      --radius-md: 12px;
+      --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+
+    body {
+      background: var(--bg-dark);
+      background-image: var(--bg-gradient);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Ambient decorative orbs */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.45;
+    }
+    .orb-1 {
+      width: 340px;
+      height: 340px;
+      background: #059669;
+      top: -80px;
+      left: -80px;
+    }
+    .orb-2 {
+      width: 380px;
+      height: 380px;
+      background: #065f46;
+      bottom: -100px;
+      right: -90px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .glass-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), var(--shadow-glow);
+      animation: fadeSlideUp 0.45s ease forwards;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Badge & Typography */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: var(--emerald-light);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(1.7rem, 4vw, 2.35rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, #ffffff 10%, var(--herbal-soft) 55%, var(--emerald-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+
+    .subtitle {
+      color: #cbd5e1;
+      font-size: 1.02rem;
+      margin-bottom: 24px;
+    }
+
+    /* Info Grid on Start Screen */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .info-box {
+      background: rgba(6, 20, 15, 0.65);
+      border: 1px solid rgba(52, 211, 153, 0.16);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .info-box span.label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .info-box strong {
+      font-size: 1.15rem;
+      color: var(--emerald-light);
+    }
+
+    .topic-list {
+      background: rgba(6, 20, 15, 0.5);
+      border: 1px solid rgba(52, 211, 153, 0.14);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 28px;
+    }
+
+    .topic-list h3 {
+      font-size: 0.95rem;
+      color: var(--herbal-soft);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .topic-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .topic-tag {
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.2);
+      color: #d1fae5;
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: var(--radius-md);
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+      text-decoration: none;
+      user-select: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--emerald-primary), var(--emerald-dark));
+      color: #ffffff;
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(16, 185, 129, 0.5);
+      filter: brightness(1.06);
+    }
+
+    .btn-secondary {
+      background: rgba(16, 185, 129, 0.12);
+      color: var(--herbal-soft);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: var(--emerald-light);
+    }
+
+    .btn-finish {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.3);
+    }
+
+    .btn-finish:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.07);
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    .btn-full {
+      width: 100%;
+      padding: 15px 28px;
+      font-size: 1.05rem;
+    }
+
+    /* Quiz Top Bar */
+    .quiz-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(52, 211, 153, 0.16);
+    }
+
+    .question-counter {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--herbal-soft);
+    }
+
+    .question-counter span {
+      color: var(--emerald-light);
+      font-size: 1.2rem;
+    }
+
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(6, 20, 15, 0.8);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--emerald-light);
+      font-size: 0.95rem;
+    }
+
+    /* Progress Bar */
+    .progress-wrapper {
+      margin-bottom: 22px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(6, 20, 15, 0.85);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(52, 211, 153, 0.15);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--emerald-dark), var(--emerald-light));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Question Number Navigator */
+    .nav-grid-wrapper {
+      margin-bottom: 24px;
+      background: rgba(6, 20, 15, 0.55);
+      border: 1px solid rgba(52, 211, 153, 0.14);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .nav-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .dot-current { background: var(--emerald-light); box-shadow: 0 0 8px var(--emerald-light); }
+    .dot-answered { background: #059669; border: 1px solid #34d399; }
+    .dot-unanswered { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.18); }
+
+    .nav-numbers {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(34px, 1fr));
+      gap: 6px;
+    }
+
+    .nav-btn {
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      color: #cbd5e1;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .nav-btn:hover {
+      border-color: var(--emerald-light);
+      color: #fff;
+    }
+
+    .nav-btn.answered {
+      background: rgba(16, 185, 129, 0.24);
+      border-color: rgba(52, 211, 153, 0.55);
+      color: #ecfdf5;
+    }
+
+    .nav-btn.current {
+      background: var(--emerald-primary);
+      border-color: #ffffff;
+      color: #ffffff;
+      transform: scale(1.06);
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.5);
+    }
+
+    /* Question & Options */
+    .question-box {
+      animation: fadeQuestion 0.25s ease;
+    }
+
+    @keyframes fadeQuestion {
+      from { opacity: 0; transform: translateX(8px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .question-text {
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: #f8fafc;
+      margin-bottom: 20px;
+      line-height: 1.65;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .option-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 18px;
+      background: rgba(6, 20, 15, 0.68);
+      border: 1.5px solid rgba(52, 211, 153, 0.18);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: var(--transition);
+      text-align: left;
+      color: var(--text-main);
+      width: 100%;
+    }
+
+    .option-card:hover {
+      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(52, 211, 153, 0.5);
+      transform: translateX(3px);
+    }
+
+    .option-card.selected {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: var(--emerald-light);
+      box-shadow: 0 0 0 1px var(--emerald-light), 0 6px 18px rgba(16, 185, 129, 0.18);
+    }
+
+    .option-letter {
+      min-width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--herbal-soft);
+      transition: var(--transition);
+      flex-shrink: 0;
+    }
+
+    .option-card.selected .option-letter {
+      background: var(--emerald-primary);
+      border-color: var(--emerald-light);
+      color: #ffffff;
+    }
+
+    .option-text {
+      font-size: 0.98rem;
+      line-height: 1.5;
+      padding-top: 3px;
+    }
+
+    /* Footer Navigation */
+    .quiz-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(52, 211, 153, 0.16);
+    }
+
+    /* Modal Confirmation */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 8, 6, 0.82);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-box {
+      background: #0c221a;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      max-width: 440px;
+      width: 100%;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+      text-align: center;
+    }
+
+    .modal-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--warning);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin: 0 auto 14px;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .modal-box h3 {
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .modal-box p {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      margin-bottom: 22px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .modal-actions .btn {
+      flex: 1;
+    }
+
+    /* Result Screen */
+    .score-hero {
+      text-align: center;
+      padding: 24px 16px;
+      background: rgba(6, 20, 15, 0.65);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      border-radius: var(--radius-lg);
+      margin-bottom: 24px;
+    }
+
+    .score-circle {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.22), rgba(6, 20, 15, 0.9));
+      border: 3px solid var(--emerald-light);
+      box-shadow: 0 0 30px rgba(16, 185, 129, 0.3);
+    }
+
+    .score-number {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1;
+    }
+
+    .score-max {
+      font-size: 0.82rem;
+      color: var(--emerald-light);
+      margin-top: 4px;
+    }
+
+    .category-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .stat-card {
+      background: rgba(6, 20, 15, 0.6);
+      border: 1px solid rgba(52, 211, 153, 0.16);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-card .stat-val {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+
+    .stat-card .stat-lbl {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .val-correct { color: var(--emerald-light); }
+    .val-wrong { color: var(--danger); }
+    .val-percent { color: #38bdf8; }
+    .val-time { color: #fbbf24; }
+
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .review-header h2 {
+      font-size: 1.3rem;
+      color: var(--herbal-soft);
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .review-item {
+      border-radius: var(--radius-md);
+      padding: 20px;
+      border: 1.5px solid;
+      background: rgba(6, 20, 15, 0.72);
+    }
+
+    .review-item.is-correct {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.08) 0%, rgba(6, 20, 15, 0.8) 100%);
+    }
+
+    .review-item.is-wrong {
+      border-color: rgba(244, 63, 94, 0.45);
+      background: linear-gradient(180deg, rgba(244, 63, 94, 0.08) 0%, rgba(6, 20, 15, 0.8) 100%);
+    }
+
+    .review-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .review-num {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .status-pill {
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .status-pill.correct {
+      background: var(--success-bg);
+      color: var(--emerald-light);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .status-pill.wrong {
+      background: var(--danger-bg);
+      color: #fda4af;
+      border: 1px solid rgba(244, 63, 94, 0.4);
+    }
+
+    .review-q {
+      font-weight: 600;
+      font-size: 1.02rem;
+      margin-bottom: 14px;
+      color: #f1f5f9;
+    }
+
+    .review-answers {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+    }
+
+    .ans-row {
+      padding: 9px 12px;
+      border-radius: 8px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .ans-user-wrong {
+      background: rgba(244, 63, 94, 0.14);
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      color: #fecdd3;
+    }
+
+    .ans-correct {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #d1fae5;
+    }
+
+    .explanation-box {
+      background: rgba(15, 38, 30, 0.85);
+      border-left: 3px solid var(--emerald-light);
+      padding: 12px 14px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    .explanation-box strong {
+      color: var(--emerald-light);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    @media (max-width: 600px) {
+      .glass-card {
+        padding: 20px 16px;
+      }
+      .quiz-footer {
+        flex-direction: column-reverse;
+      }
+      .quiz-footer .btn {
+        width: 100%;
+      }
+      .nav-numbers {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <main class="container">
+    <!-- HALAMAN AWAL -->
+    <section id="start-screen" class="glass-card">
+      <div class="badge">🌿 PKWU Kelas XII • Semester Genap</div>
+      <h1>Latihan PKWU – Tanaman Herbal Nonpangan</h1>
+      <p class="subtitle">
+        Uji pemahamanmu mengenai identifikasi potensi, senyawa aktif, pengolahan minyak atsiri, nilai tambah ekonomi, serta strategi pemasaran tanaman herbal untuk produk nonpangan.
+      </p>
+
+      <div class="info-grid">
+        <div class="info-box">
+          <span class="label">Jumlah Soal</span>
+          <strong>25 Pilihan Ganda</strong>
+        </div>
+        <div class="info-box">
+          <span class="label">Bobot Penilaian</span>
+          <strong>4 Poin / Soal (Maks 100)</strong>
+        </div>
+        <div class="info-box">
+          <span class="label">Sistem Soal</span>
+          <strong>Acak Soal & Opsi</strong>
+        </div>
+      </div>
+
+      <div class="topic-list">
+        <h3>📋 Cakupan Materi Uji</h3>
+        <div class="topic-tags">
+          <span class="topic-tag">Potensi Tanaman Herbal</span>
+          <span class="topic-tag">Sambiloto (Andrographolide)</span>
+          <span class="topic-tag">Sirih (Antimikroba)</span>
+          <span class="topic-tag">Kunyit (Curcumin)</span>
+          <span class="topic-tag">Cengkeh (Eugenol)</span>
+          <span class="topic-tag">Serai (Citral)</span>
+          <span class="topic-tag">Lavender (Linalool)</span>
+          <span class="topic-tag">Kamomil (Relaksasi)</span>
+          <span class="topic-tag">Minyak Atsiri</span>
+          <span class="topic-tag">Kosmetik & Aromaterapi</span>
+          <span class="topic-tag">Nilai Tambah & Pemasaran</span>
+        </div>
+      </div>
+
+      <button id="btn-start" class="btn btn-primary btn-full">
+        Mulai Latihan →
+      </button>
+    </section>
+
+    <!-- HALAMAN KUIS -->
+    <section id="quiz-screen" class="glass-card hidden">
+      <div class="quiz-header">
+        <div class="question-counter">
+          Soal <span id="current-q-num">1</span> dari 25
+        </div>
+        <div class="timer-pill" title="Waktu Pengerjaan">
+          ⏱️ <span id="timer-display">00:00</span>
+        </div>
+      </div>
+
+      <div class="progress-wrapper">
+        <div class="progress-meta">
+          <span id="answered-count-text">0 dari 25 soal terjawab</span>
+          <span id="progress-percent">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="nav-grid-wrapper">
+        <div class="nav-legend">
+          <span class="legend-item"><i class="dot dot-current"></i> Sedang dibuka</span>
+          <span class="legend-item"><i class="dot dot-answered"></i> Sudah dijawab</span>
+          <span class="legend-item"><i class="dot dot-unanswered"></i> Belum dijawab</span>
+        </div>
+        <div id="question-nav-grid" class="nav-numbers"></div>
+      </div>
+
+      <div id="question-container" class="question-box">
+        <div id="question-text" class="question-text"></div>
+        <div id="options-container" class="options-list"></div>
+      </div>
+
+      <div class="quiz-footer">
+        <button id="btn-prev" class="btn btn-secondary">
+          ← Sebelumnya
+        </button>
+        <button id="btn-next" class="btn btn-primary">
+          Selanjutnya →
+        </button>
+        <button id="btn-finish" class="btn btn-finish hidden">
+          ✓ Selesai
+        </button>
+      </div>
+    </section>
+
+    <!-- HALAMAN HASIL -->
+    <section id="result-screen" class="glass-card hidden">
+      <div class="score-hero">
+        <div class="score-circle">
+          <div id="final-score" class="score-number">0</div>
+          <div class="score-max">dari 100 poin</div>
+        </div>
+        <div id="score-category" class="category-badge">Kategori</div>
+        <p id="score-message" class="subtitle" style="margin-bottom: 0; font-size: 0.95rem;"></p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div id="stat-correct" class="stat-val val-correct">0</div>
+          <div class="stat-lbl">Jawaban Benar</div>
+        </div>
+        <div class="stat-card">
+          <div id="stat-wrong" class="stat-val val-wrong">0</div>
+          <div class="stat-lbl">Jawaban Salah</div>
+        </div>
+        <div class="stat-card">
+          <div id="stat-percent" class="stat-val val-percent">0%</div>
+          <div class="stat-lbl">Persentase</div>
+        </div>
+        <div class="stat-card">
+          <div id="stat-time" class="stat-val val-time">00:00</div>
+          <div class="stat-lbl">Waktu Selesai</div>
+        </div>
+      </div>
+
+      <div class="review-header">
+        <h2>📖 Pembahasan & Evaluasi Jawaban</h2>
+        <button id="btn-retry-top" class="btn btn-primary">
+          ↻ Ulangi Latihan
+        </button>
+      </div>
+
+      <div id="review-container" class="review-list"></div>
+
+      <button id="btn-retry-bottom" class="btn btn-primary btn-full">
+        ↻ Ulangi Latihan
+      </button>
+    </section>
+  </main>
+
+  <!-- MODAL KONFIRMASI -->
+  <div id="confirm-modal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-icon">⚠️</div>
+      <h3>Akhiri Latihan Sekarang?</h3>
+      <p id="modal-warning-text">
+        Apakah kamu yakin ingin menyelesaikan latihan dan melihat hasil nilai?
+      </p>
+      <div class="modal-actions">
+        <button id="btn-cancel-finish" class="btn btn-secondary">
+          Periksa Lagi
+        </button>
+        <button id="btn-confirm-finish" class="btn btn-primary">
+          Ya, Selesai
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const BANK_SOAL = [
+      {
+        id: 1,
+        question: "Tanaman herbal memiliki potensi besar untuk dikembangkan menjadi produk nonpangan. Pengertian tanaman herbal dalam konteks kewirausahaan produk nonpangan yang paling tepat adalah ....",
+        options: [
+          "Tanaman berkayu keras yang hanya dimanfaatkan batangnya sebagai bahan konstruksi bangunan",
+          "Tumbuhan yang memiliki kandungan senyawa bioaktif alami dan aroma khas sehingga dapat diolah menjadi produk perawatan tubuh, kesehatan luar, dan aromaterapi",
+          "Semua jenis tanaman hias berbunga indah yang dibudidayakan semata-mata untuk mempercantik taman kota",
+          "Tanaman pangan pokok penghasil karbohidrat tinggi yang diolah menjadi tepung industri",
+          "Tumbuhan liar beracun yang tidak memiliki nilai guna maupun nilai ekonomi bagi masyarakat"
+        ],
+        correctIndex: 1,
+        explanation: "Tanaman herbal mengandung senyawa bioaktif dan minyak atsiri alami yang bermanfaat bagi kesehatan dan kecantikan, sehingga sangat potensial diolah menjadi produk nonpangan seperti sabun, kosmetik, dan aromaterapi."
+      },
+      {
+        id: 2,
+        question: "Indonesia memiliki keanekaragaman hayati tropis yang melimpah, termasuk ribuan spesies tanaman herbal. Faktor utama yang menjadikan tanaman herbal sangat potensial dikembangkan sebagai usaha produk nonpangan adalah ....",
+        options: [
+          "Produk herbal tidak memerlukan proses pengemasan dan pelabelan saat dipasarkan",
+          "Tren gaya hidup kembali ke alam (back to nature) meningkatkan permintaan pasar terhadap produk berbahan alami yang minim efek samping sintetis",
+          "Tanaman herbal hanya dapat tumbuh di laboratorium dengan teknologi rekayasa genetika tinggi",
+          "Produk nonpangan herbal tidak memiliki pesaing dari produk berbahan kimia sintetis",
+          "Bahan baku herbal dapat disimpan selamanya tanpa mengalami penurunan mutu"
+        ],
+        correctIndex: 1,
+        explanation: "Kesadaran masyarakat terhadap keamanan bahan alami (tren back to nature) mendorong tingginya minat konsumen terhadap produk perawatan diri berbasis herbal yang ramah lingkungan dan minim iritasi."
+      },
+      {
+        id: 3,
+        question: "Tanaman sambiloto (Andrographis paniculata) dikenal memiliki rasa yang sangat pahit karena mengandung senyawa aktif utama yang bersifat antibakteri dan antiradang. Senyawa aktif tersebut adalah ....",
+        options: [
+          "Linalool",
+          "Eugenol",
+          "Andrographolide",
+          "Citral",
+          "Curcumin"
+        ],
+        correctIndex: 2,
+        explanation: "Andrographolide merupakan senyawa diterpenoid lakton utama pada daun sambiloto yang memberikan rasa pahit sekaligus berfungsi sebagai antibakteri, antiinflamasi, dan pelindung kulit."
+      },
+      {
+        id: 4,
+        question: "Dalam pengembangan produk nonpangan, ekstrak daun sambiloto yang kaya akan andrographolide sangat tepat dimanfaatkan sebagai bahan aktif pembuatan ....",
+        options: [
+          "Parfum beraroma manis bunga tropis",
+          "Sabun antiseptik alami untuk mengatasi jerawat dan gatal-gatal pada kulit",
+          "Pewarna tekstil sintetis berwarna merah menyala",
+          "Lilin aromaterapi penenang saraf sebelum tidur",
+          "Lem perekat kayu berbahan dasar getah"
+        ],
+        correctIndex: 1,
+        explanation: "Sifat antibakteri dan antiradang dari andrographolide pada sambiloto sangat efektif melawan bakteri penyebab jerawat dan iritasi kulit, sehingga cocok untuk sabun herbal antiseptik."
+      },
+      {
+        id: 5,
+        question: "Daun sirih (Piper betle) secara turun-temurun digunakan masyarakat Nusantara karena memiliki potensi antimikroba yang kuat. Kemampuan antimikroba pada daun sirih berperan penting dalam produk nonpangan untuk ....",
+        options: [
+          "Memberikan warna kuning keemasan pada masker wajah",
+          "Menghambat pertumbuhan bakteri dan jamur penyebab bau badan serta infeksi ringan pada kulit",
+          "Mengeraskan tekstur lilin aromaterapi agar tidak mudah meleleh",
+          "Menghasilkan aroma bunga lavender yang menenangkan pikiran",
+          "Mengentalkan larutan sabun cair tanpa bahan tambahan lain"
+        ],
+        correctIndex: 1,
+        explanation: "Daun sirih mengandung senyawa fenolik (seperti kavikol dan eugenol) yang bersifat antimikroba kuat untuk membunuh bakteri dan jamur penyebab bau badan maupun masalah kebersihan kulit."
+      },
+      {
+        id: 6,
+        question: "Sebuah kelompok siswa PKWU ingin membuat produk sabun pembersih kewanitaan, hand sanitizer alami, dan sabun cair antibakteri. Jenis tanaman herbal yang paling relevan dijadikan bahan utama berdasarkan potensi antimikrobanya adalah ....",
+        options: [
+          "Bunga kamomil",
+          "Daun sirih",
+          "Bunga lavender",
+          "Rimpang jahe merah",
+          "Biji kopi robusta"
+        ],
+        correctIndex: 1,
+        explanation: "Daun sirih memiliki aktivitas antimikroba dan antiseptik alami yang tinggi, menjadikannya bahan unggulan untuk sabun higienis, pembersih area kewanitaan, dan hand sanitizer herbal."
+      },
+      {
+        id: 7,
+        question: "Rimpang kunyit (Curcuma longa) menghasilkan pigmen warna kuning jingga alami sekaligus memiliki aktivitas antioksidan dan antiinflamasi yang tinggi. Senyawa bioaktif utama yang berperan dalam hal tersebut adalah ....",
+        options: [
+          "Citral",
+          "Curcumin",
+          "Andrographolide",
+          "Menthol",
+          "Geraniol"
+        ],
+        correctIndex: 1,
+        explanation: "Curcumin adalah senyawa polifenol utama dalam rimpang kunyit yang memberikan warna kuning khas serta memiliki sifat antioksidan, antiradang, dan mencerahkan kulit."
+      },
+      {
+        id: 8,
+        question: "Pemanfaatan ekstrak kunyit dalam industri kosmetik dan perawatan kulit nonpangan, seperti masker wajah dan lulur tradisional, bertujuan untuk ....",
+        options: [
+          "Memberikan sensasi dingin menusuk pada kulit kepala",
+          "Mencerahkan kulit kusam, menangkal radikal bebas, dan meredakan peradangan jerawat",
+          "Mengusir nyamuk di dalam ruangan tertutup",
+          "Menghilangkan bau amis pada peralatan dapur logam",
+          "Memutihkan pakaian katun yang terkena noda tinta"
+        ],
+        correctIndex: 1,
+        explanation: "Kandungan curcumin pada kunyit berfungsi sebagai antioksidan yang melindungi kulit dari radikal bebas, membantu menyamarkan noda hitam, dan mencerahkan kulit secara alami."
+      },
+      {
+        id: 9,
+        question: "Minyak cengkeh (Syzygium aromaticum) banyak digunakan dalam produk balsem, minyak gosok, dan aromaterapi karena memberikan efek hangat serta pereda nyeri ringan. Senyawa utama yang mendominasi minyak atsiri cengkeh adalah ....",
+        options: [
+          "Eugenol",
+          "Linalool",
+          "Curcumin",
+          "Citral",
+          "Andrographolide"
+        ],
+        correctIndex: 0,
+        explanation: "Eugenol merupakan komponen kimia utama dalam minyak atsiri cengkeh (mencapai 70–90%) yang memiliki efek analgesik (pereda nyeri), antiseptik, dan menghangatkan tubuh."
+      },
+      {
+        id: 10,
+        question: "Selain digunakan pada balsem dan minyak urut, kandungan eugenol pada cengkeh juga sering dimanfaatkan dalam pembuatan produk nonpangan berupa ....",
+        options: [
+          "Lotion tabir surya beraroma buah semangka",
+          "Sabun antiseptik dan obat kumur herbal penyegar napas",
+          "Masker rambut pelembap untuk kulit kepala sensitif bayi",
+          "Lilin hias tanpa aroma untuk penerangan darurat",
+          "Pewarna biru alami pada sabun batang"
+        ],
+        correctIndex: 1,
+        explanation: "Karena eugenol bersifat antiseptik dan antibakteri yang kuat terhadap mikroba mulut dan kulit, cengkeh sering diolah menjadi obat kumur herbal, pasta gigi, dan sabun antiseptik."
+      },
+      {
+        id: 11,
+        question: "Tanaman serai (Cymbopogon citratus) memiliki aroma segar menyerupai lemon yang sangat disukai dalam produk aromaterapi sekaligus tidak disukai serangga. Senyawa dominan pada minyak atsiri serai yang menghasilkan aroma tersebut adalah ....",
+        options: [
+          "Eugenol",
+          "Andrographolide",
+          "Citral",
+          "Curcumin",
+          "Kafein"
+        ],
+        correctIndex: 2,
+        explanation: "Citral adalah senyawa aldehida monoterpena utama pada minyak serai yang memberikan aroma sitrus/lemon segar serta bersifat antibakteri dan pengusir nyamuk."
+      },
+      {
+        id: 12,
+        question: "Seorang wirausaha muda memproduksi spray anti-nyamuk alami, sabun mandi penyegar tubuh, dan diffuser ruangan beraroma sitrus segar. Bahan herbal yang paling sesuai untuk menghasilkan karakteristik produk tersebut adalah ....",
+        options: [
+          "Serai",
+          "Sambiloto",
+          "Kunyit",
+          "Kamomil",
+          "Daun sirih"
+        ],
+        correctIndex: 0,
+        explanation: "Minyak serai yang kaya citral dan sitronelal menghasilkan aroma segar yang menenangkan manusia namun efektif mengusir nyamuk dan serangga secara alami."
+      },
+      {
+        id: 13,
+        question: "Bunga lavender (Lavandula angustifolia) sangat populer di industri kosmetik dan aromaterapi dunia karena efeknya yang menenangkan sistem saraf dan membantu kualitas tidur. Senyawa aktif utama dalam minyak esensial lavender adalah ....",
+        options: [
+          "Curcumin",
+          "Linalool",
+          "Andrographolide",
+          "Eugenol",
+          "Capsaicin"
+        ],
+        correctIndex: 1,
+        explanation: "Linalool (bersama linalyl acetate) adalah senyawa alkohol terpena utama dalam bunga lavender yang memberikan efek relaksasi, mengurangi kecemasan, dan menenangkan kulit."
+      },
+      {
+        id: 14,
+        question: "Penggunaan senyawa linalool dari ekstrak lavender pada produk body lotion malam dan pillow mist bertujuan untuk ....",
+        options: [
+          "Memberikan sensasi panas membakar untuk melancarkan peredaran darah otot",
+          "Memberikan efek relaksasi aroma yang mengurangi stres dan membantu tidur lebih nyenyak",
+          "Mengelupas sel kulit mati secara keras seperti bahan kimia peeling",
+          "Memberikan warna kuning cerah alami pada kulit tangan",
+          "Membasmi hama kutu pada tanaman hias di dalam rumah"
+        ],
+        correctIndex: 1,
+        explanation: "Aroma linalool dari lavender bekerja merangsang sistem limbik otak untuk menurunkan ketegangan saraf, menciptakan rasa tenang, dan meningkatkan kualitas tidur."
+      },
+      {
+        id: 15,
+        question: "Bunga kamomil (chamomile) dikenal luas sebagai bahan herbal yang lembut dan ramah bagi kulit sensitif. Potensi utama tanaman kamomil dalam pengembangan produk nonpangan adalah ....",
+        options: [
+          "Memberikan efek relaksasi, menenangkan iritasi ringan pada kulit, serta meredakan kemerahan",
+          "Menghasilkan aroma pedas menyengat untuk minyak angin",
+          "Memberikan warna hitam pekat alami pada produk semir sepatu",
+          "Menjadi bahan pengawet sintetis agar produk bertahan hingga sepuluh tahun",
+          "Menghasilkan rasa sangat pahit untuk mencegah anak-anak menyentuh kemasan"
+        ],
+        correctIndex: 0,
+        explanation: "Kamomil mengandung senyawa seperti bisabolol dan apigenin yang memiliki sifat menenangkan (soothing), antiinflamasi lembut untuk kulit sensitif, dan efek relaksasi aromaterapi."
+      },
+      {
+        id: 16,
+        question: "Produk nonpangan berbahan kamomil yang paling cocok dipasarkan untuk konsumen dengan jenis kulit sensitif atau bayi adalah ....",
+        options: [
+          "Balsem otot ekstra panas",
+          "Lotion pelembap lembut (soothing lotion) dan sabun mandi bayi",
+          "Scrub tubuh berbutir kasar dengan ekstrak cengkeh pekat",
+          "Cairan pembersih lantai antiseptik",
+          "Parfum beraroma rempah tajam"
+        ],
+        correctIndex: 1,
+        explanation: "Sifat antiinflamasi yang lembut dan efek menenangkan dari kamomil membuatnya sangat aman dan ideal diformulasikan ke dalam lotion kulit sensitif maupun sabun mandi bayi."
+      },
+      {
+        id: 17,
+        question: "Secara umum, pemanfaatan tanaman herbal untuk produk nonpangan memberikan berbagai manfaat fungsional. Berikut ini yang BUKAN merupakan manfaat produk herbal nonpangan adalah ....",
+        options: [
+          "Menjaga kebersihan dan kesehatan kulit menggunakan bahan alami yang ramah lingkungan",
+          "Memberikan efek terapi aroma (aromaterapi) untuk meredakan stres dan kelelahan",
+          "Menggantikan kebutuhan nutrisi karbohidrat dan protein harian tubuh manusia",
+          "Mengurangi paparan bahan kimia sintetis keras pada perawatan tubuh sehari-hari",
+          "Menjadi alternatif pengusir serangga ruangan yang lebih aman bagi pernapasan"
+        ],
+        correctIndex: 2,
+        explanation: "Produk nonpangan digunakan untuk pemakaian luar (kosmetik, sabun, aromaterapi) dan bukan ditujukan untuk dikonsumsi sebagai sumber gizi/nutrisi makanan."
+      },
+      {
+        id: 18,
+        question: "Perhatikan ragam produk berikut: (1) Sabun herbal batang, (2) Body lotion, (3) Masker wajah organik, (4) Lilin aromaterapi. Perbedaan fungsi utama antara lilin aromaterapi dengan ketiga produk lainnya adalah ....",
+        options: [
+          "Lilin aromaterapi diaplikasikan langsung ke wajah untuk mencerahkan kulit",
+          "Lilin aromaterapi bekerja melalui inhalasi uap minyak atsiri saat dibakar untuk memengaruhi suasana hati dan relaksasi, bukan dioleskan ke kulit",
+          "Lilin aromaterapi tidak menggunakan ekstrak tanaman herbal sama sekali",
+          "Lilin aromaterapi berfungsi utama sebagai pembersih kotoran dan minyak di pori-pori kulit",
+          "Lilin aromaterapi hanya boleh digunakan di luar ruangan terbuka"
+        ],
+        correctIndex: 1,
+        explanation: "Sabun, lotion, dan masker bekerja secara topikal (dioleskan pada kulit), sedangkan lilin aromaterapi melepaskan molekul minyak atsiri ke udara saat dipanaskan untuk dihirup (inhalasi)."
+      },
+      {
+        id: 19,
+        question: "Dalam pengolahan produk herbal nonpangan, sering digunakan istilah minyak atsiri (essential oil). Pengertian minyak atsiri yang paling tepat adalah ....",
+        options: [
+          "Minyak goreng kelapa sawit yang dicampur dengan pewarna makanan",
+          "Cairan pekat bersifat mudah menguap (volatil) yang diekstrak dari bagian tanaman (daun, bunga, batang, akar, atau biji) dan membawa aroma khas tanaman asalnya",
+          "Lemak hewani padat yang digunakan sebagai bahan dasar pembuatan mentega",
+          "Minyak bumi hasil penyulingan fosil yang diberi pewangi sintetis",
+          "Larutan gula kental hasil perebusan rimpang tanaman herbal"
+        ],
+        correctIndex: 1,
+        explanation: "Minyak atsiri (essential oil) adalah ekstrak minyak alami yang mudah menguap pada suhu kamar, bersifat hidrofobik, dan menyimpan aroma serta senyawa aktif khas dari bagian tanaman."
+      },
+      {
+        id: 20,
+        question: "Minyak atsiri menjadi komponen kunci dalam pembuatan produk kosmetik dan aromaterapi. Alasan utama minyak atsiri sangat dibutuhkan dalam kedua jenis produk tersebut adalah ....",
+        options: [
+          "Harganya selalu paling murah dibandingkan air mineral",
+          "Memiliki sifat mudah menguap untuk melepaskan aroma terapeutik sekaligus mengandung senyawa bioaktif yang bermanfaat bagi kesehatan kulit dan pikiran",
+          "Tidak memiliki bau sama sekali sehingga netral saat dicampur bahan kimia",
+          "Berbentuk serbuk padat yang tidak pernah larut dalam minyak pembawa",
+          "Mampu menggantikan fungsi kemasan kaca maupun plastik"
+        ],
+        correctIndex: 1,
+        explanation: "Sifat volatil (mudah menguap) minyak atsiri memungkinkan aromanya terhirup oleh indra penciuman untuk efek aromaterapi, sementara kandungan bioaktifnya menutrisi dan melindungi kulit pada kosmetik."
+      },
+      {
+        id: 21,
+        question: "Petani yang menjual daun serai atau bunga cengkeh dalam bentuk bahan mentah segar umumnya memperoleh keuntungan yang relatif kecil. Ketika bahan tersebut disuling menjadi minyak atsiri atau diolah menjadi sabun dan lilin aromaterapi, terjadi peningkatan harga jual yang signifikan. Dalam kewirausahaan, konsep ini disebut ....",
+        options: [
+          "Devaluasi produk",
+          "Nilai tambah (value added)",
+          "Biaya penyusutan aset",
+          "Deflasi pasar",
+          "Distribusi langsung"
+        ],
+        correctIndex: 1,
+        explanation: "Nilai tambah (value added) adalah pertambahan nilai suatu komoditas karena mengalami proses pengolahan, pengemasan, dan inovasi sehingga memiliki daya guna dan harga jual jauh lebih tinggi."
+      },
+      {
+        id: 22,
+        question: "Selain meningkatkan pendapatan wirausaha, penciptaan nilai tambah produk herbal nonpangan memberikan dampak ekonomi positif bagi masyarakat sekitar, yaitu ....",
+        options: [
+          "Menurunkan minat generasi muda untuk berwirausaha di bidang agribisnis",
+          "Membuka lapangan kerja baru di sektor budidaya, pengolahan pascapanen, pengemasan, hingga pemasaran",
+          "Menghilangkan seluruh produk tradisional dari pasar lokal",
+          "Membuat harga bahan baku petani menjadi tidak laku di pasaran",
+          "Mengurangi keragaman produk UMKM di daerah"
+        ],
+        correctIndex: 1,
+        explanation: "Pengolahan tanaman herbal menjadi produk jadi menciptakan rantai nilai ekonomi dari hulu ke hilir yang menyerap tenaga kerja lokal dan meningkatkan kesejahteraan petani."
+      },
+      {
+        id: 23,
+        question: "Salah satu tantangan teknis yang sering dihadapi pelaku UMKM saat mengolah tanaman herbal menjadi produk kosmetik atau minyak atsiri adalah ....",
+        options: [
+          "Tanaman herbal tidak memiliki kandungan air sedikit pun saat dipanen",
+          "Kualitas dan kadar senyawa aktif bahan baku mudah berubah akibat perbedaan cuaca, lokasi tanam, serta teknik pascapanen yang belum terstandar",
+          "Produk herbal tidak diperbolehkan menggunakan kemasan botol kaca",
+          "Konsumen di Indonesia dilarang membeli produk berbasis tanaman lokal",
+          "Minyak atsiri tidak dapat diekstrak dengan metode penyulingan uap"
+        ],
+        correctIndex: 1,
+        explanation: "Variabilitas mutu bahan baku (dipengaruhi iklim, tanah, umur panen, dan pengeringan) menjadi tantangan utama dalam menjaga konsistensi standar kualitas dan kadar senyawa aktif produk herbal."
+      },
+      {
+        id: 24,
+        question: "Dalam aspek legalitas dan pemasaran produk kosmetik herbal seperti sabun wajah, masker, dan body lotion di Indonesia, tantangan utama yang wajib dipenuhi wirausaha sebelum produk diedarkan secara luas adalah ....",
+        options: [
+          "Mendaftarkan hak paten seluruh tanaman liar di hutan lindung",
+          "Memperoleh izin edar dan sertifikasi keamanan produk (seperti BPOM) untuk membangun kepercayaan konsumen",
+          "Menjual produk hanya melalui sistem barter antarwarga desa",
+          "Menghilangkan seluruh komposisi bahan pada label kemasan agar tidak ditiru",
+          "Menggunakan bahan pengawet merkuri agar produk tidak berjamur"
+        ],
+        correctIndex: 1,
+        explanation: "Produk perawatan tubuh dan kosmetik wajib memenuhi standar keamanan dan izin edar (BPOM) agar aman digunakan konsumen serta mampu bersaing di pasar modern."
+      },
+      {
+        id: 25,
+        question: "Strategi pemasaran yang paling efektif untuk mengatasi tantangan persaingan produk herbal nonpangan UMKM dengan merek besar industri adalah ....",
+        options: [
+          "Menjual produk tanpa merek dan tanpa informasi manfaat di kemasan",
+          "Menonjolkan keunikan cerita bahan alami lokal (storytelling), desain kemasan ramah lingkungan yang estetis, serta edukasi manfaat senyawa aktif melalui media digital",
+          "Menurunkan kualitas bahan baku secara drastis agar harga jauh di bawah biaya produksi",
+          "Meniru persis nama merek dan logo perusahaan multinasional terkenal",
+          "Membatasi penjualan hanya kepada kerabat dekat tanpa promosi online"
+        ],
+        correctIndex: 1,
+        explanation: "Diferensiasi melalui storytelling keaslian herbal lokal, kemasan menarik, edukasi kandungan alami yang aman, dan pemanfaatan pemasaran digital efektif meningkatkan daya saing UMKM."
+      }
+    ];
+
+    // State Aplikasi
+    let activeQuestions = [];
+    let currentIndex = 0;
+    let userAnswers = []; // Menyimpan index pilihan yang diklik user (0-4) atau null
+    let timerInterval = null;
+    let secondsElapsed = 0;
+
+    // Elemen DOM
+    const startScreen = document.getElementById('start-screen');
+    const quizScreen = document.getElementById('quiz-screen');
+    const resultScreen = document.getElementById('result-screen');
+    const confirmModal = document.getElementById('confirm-modal');
+
+    const btnStart = document.getElementById('btn-start');
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+    const btnFinish = document.getElementById('btn-finish');
+    const btnCancelFinish = document.getElementById('btn-cancel-finish');
+    const btnConfirmFinish = document.getElementById('btn-confirm-finish');
+    const btnRetryTop = document.getElementById('btn-retry-top');
+    const btnRetryBottom = document.getElementById('btn-retry-bottom');
+
+    const currentQNumEl = document.getElementById('current-q-num');
+    const timerDisplayEl = document.getElementById('timer-display');
+    const answeredCountTextEl = document.getElementById('answered-count-text');
+    const progressPercentEl = document.getElementById('progress-percent');
+    const progressFillEl = document.getElementById('progress-fill');
+    const navGridEl = document.getElementById('question-nav-grid');
+    const questionTextEl = document.getElementById('question-text');
+    const optionsContainerEl = document.getElementById('options-container');
+    const modalWarningTextEl = document.getElementById('modal-warning-text');
+
+    // Fisher-Yates Shuffle
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      secondsElapsed = 0;
+      timerDisplayEl.textContent = "00:00";
+      timerInterval = setInterval(() => {
+        secondsElapsed++;
+        timerDisplayEl.textContent = formatTime(secondsElapsed);
+      }, 1000);
+    }
+
+    function stopTimer() {
+      clearInterval(timerInterval);
+    }
+
+    // Inisialisasi Latihan (Acak Soal & Acak Opsi Jawaban)
+    function initQuiz() {
+      const shuffledQuestions = shuffleArray(BANK_SOAL);
+
+      activeQuestions = shuffledQuestions.map((item) => {
+        // Pasangkan setiap opsi dengan status kebenarannya sebelum diacak
+        const taggedOptions = item.options.map((optText, idx) => ({
+          text: optText,
+          isCorrect: idx === item.correctIndex
+        }));
+
+        const shuffledOptions = shuffleArray(taggedOptions);
+        const newCorrectIndex = shuffledOptions.findIndex((o) => o.isCorrect);
+
+        return {
+          id: item.id,
+          question: item.question,
+          options: shuffledOptions.map((o) => o.text),
+          correctIndex: newCorrectIndex,
+          explanation: item.explanation
+        };
+      });
+
+      currentIndex = 0;
+      userAnswers = new Array(activeQuestions.length).fill(null);
+
+      startScreen.classList.add('hidden');
+      resultScreen.classList.add('hidden');
+      confirmModal.classList.add('hidden');
+      quizScreen.classList.remove('hidden');
+
+      startTimer();
+      renderNavGrid();
+      renderQuestion();
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderNavGrid() {
+      navGridEl.innerHTML = '';
+      activeQuestions.forEach((_, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'nav-btn';
+        btn.textContent = idx + 1;
+        if (userAnswers[idx] !== null) btn.classList.add('answered');
+        if (idx === currentIndex) btn.classList.add('current');
+
+        btn.addEventListener('click', () => {
+          currentIndex = idx;
+          renderQuestion();
+          renderNavGrid();
+        });
+
+        navGridEl.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      const q = activeQuestions[currentIndex];
+      currentQNumEl.textContent = currentIndex + 1;
+      questionTextEl.textContent = `${currentIndex + 1}. ${q.question}`;
+
+      // Trigger animasi halus saat ganti soal
+      const qBox = document.getElementById('question-container');
+      qBox.style.animation = 'none';
+      void qBox.offsetWidth;
+      qBox.style.animation = 'fadeQuestion 0.25s ease';
+
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+      optionsContainerEl.innerHTML = '';
+
+      q.options.forEach((optText, optIdx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-card';
+        if (userAnswers[currentIndex] === optIdx) {
+          btn.classList.add('selected');
+        }
+
+        btn.innerHTML = `
+          <span class="option-letter">${letters[optIdx]}</span>
+          <span class="option-text">${optText}</span>
+        `;
+
+        btn.addEventListener('click', () => {
+          userAnswers[currentIndex] = optIdx;
+          renderQuestion();
+          renderNavGrid();
+          updateProgress();
+        });
+
+        optionsContainerEl.appendChild(btn);
+      });
+
+      // Tombol Navigasi
+      btnPrev.disabled = currentIndex === 0;
+
+      if (currentIndex === activeQuestions.length - 1) {
+        btnNext.classList.add('hidden');
+        btnFinish.classList.remove('hidden');
+      } else {
+        btnNext.classList.remove('hidden');
+        btnFinish.classList.add('hidden');
+      }
+    }
+
+    function updateProgress() {
+      const answeredCount = userAnswers.filter((ans) => ans !== null).length;
+      const total = activeQuestions.length;
+      const pct = Math.round((answeredCount / total) * 100);
+
+      answeredCountTextEl.textContent = `${answeredCount} dari ${total} soal terjawab`;
+      progressPercentEl.textContent = `${pct}%`;
+      progressFillEl.style.width = `${pct}%`;
+    }
+
+    function openConfirmModal() {
+      const unanswered = userAnswers.filter((ans) => ans === null).length;
+      if (unanswered > 0) {
+        modalWarningTextEl.innerHTML = `Masih ada <strong>${unanswered} soal</strong> yang belum dijawab dan akan dihitung salah jika latihan diakhiri sekarang. Yakin ingin menyelesaikan latihan?`;
+      } else {
+        modalWarningTextEl.textContent = `Semua 25 soal sudah dijawab. Apakah kamu yakin ingin menyelesaikan latihan dan melihat hasilnya?`;
+      }
+      confirmModal.classList.remove('hidden');
+    }
+
+    function finishQuiz() {
+      stopTimer();
+      confirmModal.classList.add('hidden');
+      quizScreen.classList.add('hidden');
+      resultScreen.classList.remove('hidden');
+
+      let correctCount = 0;
+      activeQuestions.forEach((q, idx) => {
+        if (userAnswers[idx] === q.correctIndex) {
+          correctCount++;
+        }
+      });
+
+      const total = activeQuestions.length;
+      const wrongCount = total - correctCount;
+      const score = correctCount * 4;
+      const percentage = Math.round((correctCount / total) * 100);
+
+      // Tentukan kategori nilai
+      let category = '';
+      let badgeBg = '';
+      let badgeColor = '';
+      let message = '';
+
+      if (score >= 88) {
+        category = 'Sangat Baik (Istimewa)';
+        badgeBg = 'rgba(16, 185, 129, 0.2)';
+        badgeColor = '#34d399';
+        message = 'Luar biasa! Pemahamanmu tentang potensi tanaman herbal dan produk nonpangan PKWU sangat matang.';
+      } else if (score >= 76) {
+        category = 'Baik';
+        badgeBg = 'rgba(56, 189, 248, 0.2)';
+        badgeColor = '#38bdf8';
+        message = 'Kerja bagus! Sebagian besar konsep senyawa aktif, minyak atsiri, dan nilai tambah sudah dikuasai.';
+      } else if (score >= 60) {
+        category = 'Cukup';
+        badgeBg = 'rgba(245, 158, 11, 0.2)';
+        badgeColor = '#fbbf24';
+        message = 'Cukup baik, namun masih ada beberapa materi yang perlu dipelajari kembali pada pembahasan di bawah.';
+      } else {
+        category = 'Perlu Bimbingan';
+        badgeBg = 'rgba(244, 63, 94, 0.2)';
+        badgeColor = '#fda4af';
+        message = 'Tetap semangat! Pelajari kunci jawaban dan pembahasan di bawah ini lalu ulangi latihan untuk meningkatkan nilaimu.';
+      }
+
+      document.getElementById('final-score').textContent = score;
+      const catEl = document.getElementById('score-category');
+      catEl.textContent = category;
+      catEl.style.background = badgeBg;
+      catEl.style.color = badgeColor;
+      catEl.style.border = `1px solid ${badgeColor}`;
+      document.getElementById('score-message').textContent = message;
+
+      document.getElementById('stat-correct').textContent = correctCount;
+      document.getElementById('stat-wrong').textContent = wrongCount;
+      document.getElementById('stat-percent').textContent = `${percentage}%`;
+      document.getElementById('stat-time').textContent = formatTime(secondsElapsed);
+
+      renderReview();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderReview() {
+      const reviewContainer = document.getElementById('review-container');
+      reviewContainer.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+
+      activeQuestions.forEach((q, idx) => {
+        const userAnsIdx = userAnswers[idx];
+        const isCorrect = userAnsIdx === q.correctIndex;
+
+        const card = document.createElement('div');
+        card.className = `review-item ${isCorrect ? 'is-correct' : 'is-wrong'}`;
+
+        const userAnswerText =
+          userAnsIdx !== null
+            ? `${letters[userAnsIdx]}. ${q.options[userAnsIdx]}`
+            : 'Tidak dijawab';
+
+        const correctAnswerText = `${letters[q.correctIndex]}. ${q.options[q.correctIndex]}`;
+
+        card.innerHTML = `
+          <div class="review-top">
+            <span class="review-num">Soal Nomor ${idx + 1}</span>
+            <span class="status-pill ${isCorrect ? 'correct' : 'wrong'}">
+              ${isCorrect ? '✓ Benar (+4)' : '✕ Salah (0)'}
+            </span>
+          </div>
+          <div class="review-q">${q.question}</div>
+          <div class="review-answers">
+            ${
+              !isCorrect
+                ? `<div class="ans-row ans-user-wrong">
+                    <span>✕</span>
+                    <div><strong>Jawaban Kamu:</strong> ${userAnswerText}</div>
+                  </div>`
+                : ''
+            }
+            <div class="ans-row ans-correct">
+              <span>✓</span>
+              <div><strong>Jawaban Benar:</strong> ${correctAnswerText}</div>
+            </div>
+          </div>
+          <div class="explanation-box">
+            <strong>💡 Pembahasan:</strong>
+            ${q.explanation}
+          </div>
+        `;
+
+        reviewContainer.appendChild(card);
+      });
+    }
+
+    // Event Listeners
+    btnStart.addEventListener('click', initQuiz);
+
+    btnPrev.addEventListener('click', () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+        renderNavGrid();
+      }
+    });
+
+    btnNext.addEventListener('click', () => {
+      if (currentIndex < activeQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+        renderNavGrid();
+      }
+    });
+
+    btnFinish.addEventListener('click', openConfirmModal);
+    btnCancelFinish.addEventListener('click', () => confirmModal.classList.add('hidden'));
+    btnConfirmFinish.addEventListener('click', finishQuiz);
+    btnRetryTop.addEventListener('click', initQuiz);
+    btnRetryBottom.addEventListener('click', initQuiz);
+  </script>
+</body>
+</html>
+
